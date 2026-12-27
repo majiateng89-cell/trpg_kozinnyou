@@ -16,7 +16,11 @@ export class Validator {
 
     validate(tokens) {
 
+        let totalDice = 0;
+
         for (const token of tokens) {
+
+             const normalized = token.value.toLowerCase();
 
             if (token.value.includes("d")) {
 
@@ -24,6 +28,8 @@ export class Validator {
 
                 const count = Number(parts[0]);
                 const sides = Number(parts[1]);
+
+                totalDice += count;
 
                 if (!Number.isInteger(count)) {
 
