@@ -35,7 +35,7 @@
 
             <option value="normal">通常</option>
 
-            <option value="coc6">
+            <option value="coc6" disabled>
                 クトゥルフ神話TRPG 第6版
             </option>
 
@@ -43,19 +43,19 @@
                 クトゥルフ神話TRPG 第7版
             </option>
 
-            <option value="sw25">
+            <option value="sw25" disabled>
                 ソード・ワールド2.5
             </option>
 
-            <option value="dx3">
+            <option value="dx3" disabled>
                 ダブルクロス3rd
             </option>
 
-            <option value="shinobigami">
+            <option value="shinobigami" disabled>
                 シノビガミ
             </option>
 
-            <option value="emoklore">
+            <option value="emoklore" disabled>
                 エモクロア
             </option>
 
@@ -81,11 +81,13 @@
 
 <section id="coc7Area">
     <label for="skillValue">技能値</label>
+    <label for="skillValue">判定に使用する技能値（手入力可）</label>
 
     <input
         id="skillValue"
+        id="characterSkillValue"
         type="number"
-        min="1"
+        min="0"
         max="100"
         value="50"
     >
