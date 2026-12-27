@@ -153,9 +153,25 @@ function rollDice() {
             const skillValue =
             Number(skillValueInput.value);
 
-            const d100Dice =
-            result.dice.find(
-                dice => dice.sides === 100
+            if (isCoC7) {
+
+    const [token] = parseResult.tokens;
+
+    if (
+        parseResult.tokens.length !== 1 ||
+        !token.isDice ||
+        token.sign !== 1 ||
+        token.count !== 1 ||
+        token.sides !== 100
+    ) {
+
+        throw new Error(
+            "CoC第7版の技能判定は1d100を使用してください。"
+        );
+
+    }
+
+}
             );
 
         if (!d100Dice) {
