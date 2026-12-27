@@ -11,6 +11,8 @@ const skillList = document.getElementById("skillList");
 const characterList = document.getElementById("characterList");
 const message = document.getElementById("message");
 
+let editingCharacterId = null;
+
 const occupationData = {
   探偵: {
     skills: {
@@ -585,7 +587,30 @@ function loadCharacters() {
 function saveCharacter() {
   const character = getCharacterFromForm();
 
-  characters.push(character);
+  function loadCharacterToForm(character) {
+
+    editingCharacterId = character.id;
+
+    // 既存の読み込み処理
+
+}
+
+  const index = characters.findIndex(
+    item => item.id === character.id
+);
+
+if (index === -1) {
+
+    // 新規保存
+    characters.push(character);
+
+} else {
+
+    // 上書き保存
+    characters[index] = character;
+
+}
+  editingCharacterId = null;
   saveCharacters();
   displayCharacters();
 
