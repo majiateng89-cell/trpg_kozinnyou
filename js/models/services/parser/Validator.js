@@ -31,6 +31,13 @@ export class Validator {
 
                 totalDice += count;
 
+                if(totalDice > this.maxDice){
+                      throw new Error(
+                    "1回のロールの合計ダイス数が多すぎます。"
+                  );
+
+                }
+
                 if (!Number.isInteger(count)) {
 
                     throw new Error("ダイス数が不正です。");
