@@ -15,7 +15,7 @@ export class Tokenizer {
 
         }
 
-        text = text.replace(/\s+/g, "");
+        text = text.replace(/\s+/g, "").toLowerCase();
 
         if (text.length === 0) {
 
@@ -24,7 +24,7 @@ export class Tokenizer {
         }
 
         // d6 → 1d6
-        text = text.replace(/(^|[+\-])d/gi, "$11d");
+        text = text.replace(/(^|[+\-])d/gi, (_, sign) => sign + "1d");
 
         // 先頭に符号追加
         if (!/^[+\-]/.test(text)) {
