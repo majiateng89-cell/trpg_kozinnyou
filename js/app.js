@@ -104,6 +104,11 @@ const skillSelect = document.getElementById("skillSelect");
 
 const skillValueInput = document.getElementById("skillValue");
 
+const characterSkillValueInput =
+    document.getElementById("characterSkillValue");
+
+let manualSkillValue = skillValueInput.value;
+
 /*
 =========================================
 ゲームシステムの表示切り替え
@@ -331,14 +336,21 @@ function updateSkillValue() {
   const selectedOption =
     skillSelect.options[skillSelect.selectedIndex];
 
-  if (!selectedOption || !skillSelect.value) {
-    skillValueInput.value = 50;
-    return;
-  }
+ if (!selectedOption || !skillSelect.value) {
 
+        characterSkillValueInput.value = "";
+        skillValueInput.value = manualSkillValue;
+
+        return;
+
+    }
   const skillValue = selectedOption.dataset.value;
 
-  skillValueInput.value = skillValue ?? 50;
+  skillValueInput.value = skillValue ;
+
+  characterSkillValueInput.value = skillValue;
+
+  
 }
 
 /*
